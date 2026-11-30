@@ -15,7 +15,7 @@
  */
 class Solution {
     public int rangeSumBST(TreeNode root, int low, int high) {
-        List<Integer> list = new ArrayList<>();
+        int ans = 0 ; 
         Stack < TreeNode> stack = new Stack<>();
         TreeNode node = root ; 
         while( true ){
@@ -28,17 +28,12 @@ class Solution {
                     break ; 
                 }
                 node = stack.pop();
-                list.add( node.val );
+                if(node.val>=low && node.val <= high){
+                    ans = ans + node.val ; 
+                }
                 node = node .right ; 
             }
         }
-        int count = 0 ; 
-        int len = list.size();
-        for( int i = 0 ; i < len ; i++){
-            if( list.get(i)>=low && list.get(i) <= high){
-                count = count + list.get(i);
-            }
-        }
-        return count ; 
+        return ans ; 
     }
 }
