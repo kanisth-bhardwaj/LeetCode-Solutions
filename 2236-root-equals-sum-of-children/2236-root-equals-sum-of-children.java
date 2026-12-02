@@ -15,13 +15,15 @@
  */
 class Solution {
     public boolean checkTree(TreeNode root) {
-        boolean ans = false ;
-        int left = root.left.val ;
-        int right = root.right.val;
-        int res = left + right ; 
-        if(res == root.val ){
-            ans = true;   
-        }
-        return ans ;
+        // boolean ans = false ;
+        // int left = root.left.val ;
+        // int right = root.right.val;
+        // int res = left + right ; 
+        // if(res == root.val ){
+        //     ans = true;   
+        // }
+        // return ans ;
+        return root.val == root.left.val + root.right.val ;
+
     }
 }
